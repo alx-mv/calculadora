@@ -1,0 +1,43 @@
+<section class="calculator" aria-label="Calculadora">
+  <header class="calculator-header">
+    <div>
+      <p class="eyebrow">HERRAMIENTA</p>
+      <h1>Calculadora</h1>
+    </div>
+    <span class="status-dot" aria-hidden="true"></span>
+  </header>
+
+  <div class="screen" aria-live="polite" aria-atomic="true">
+    <p class="expression">{{ calculadora.expression() || 'Operaciones básicas' }}</p>
+    <output class="display" aria-label="Resultado actual">{{ calculadora.display() }}</output>
+    @if (calculadora.error()) {
+      <p class="error-message" role="alert">{{ calculadora.error() }}</p>
+    }
+  </div>
+
+  <div class="keypad" aria-label="Teclas de la calculadora">
+    <button class="key key-utility key-clear" type="button" (click)="calculadora.clear()" aria-label="Borrar todo">AC</button>
+    <button class="key key-operator" type="button" (click)="elegirOperador('/')" aria-label="Dividir">÷</button>
+
+    <button class="key" type="button" (click)="calculadora.inputDigit('7')">7</button>
+    <button class="key" type="button" (click)="calculadora.inputDigit('8')">8</button>
+    <button class="key" type="button" (click)="calculadora.inputDigit('9')">9</button>
+    <button class="key key-operator" type="button" (click)="elegirOperador('*')" aria-label="Multiplicar">×</button>
+
+    <button class="key" type="button" (click)="calculadora.inputDigit('4')">4</button>
+    <button class="key" type="button" (click)="calculadora.inputDigit('5')">5</button>
+    <button class="key" type="button" (click)="calculadora.inputDigit('6')">6</button>
+    <button class="key key-operator" type="button" (click)="elegirOperador('-')" aria-label="Restar">−</button>
+
+    <button class="key" type="button" (click)="calculadora.inputDigit('1')">1</button>
+    <button class="key" type="button" (click)="calculadora.inputDigit('2')">2</button>
+    <button class="key" type="button" (click)="calculadora.inputDigit('3')">3</button>
+    <button class="key key-operator" type="button" (click)="elegirOperador('+')" aria-label="Sumar">+</button>
+
+    <button class="key key-zero" type="button" (click)="calculadora.inputDigit('0')">0</button>
+    <button class="key" type="button" (click)="calculadora.inputDecimal()" aria-label="Punto decimal">.</button>
+    <button class="key key-equals" type="button" (click)="calculadora.calculateResult()" aria-label="Obtener resultado">=</button>
+  </div>
+
+  <p class="keyboard-hint">Selecciona las teclas para realizar una operación</p>
+</section>
